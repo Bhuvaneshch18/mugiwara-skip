@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mugiwara Skip</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="shell">
+    <!-- Left: Luffy 2.5D Mouse-Interactive Parallax Showcase -->
+    <aside class="hero-stage" aria-label="Monkey D. Luffy 2.5D Parallax">
+      <canvas id="luffy-parallax" class="parallax-canvas"></canvas>
+      <img id="luffy-fallback" class="parallax-fallback" src="../assets/bg-removed.png" alt="Monkey D. Luffy" />
+      <div class="hero-vignette"></div>
+
+      <div class="hero-footer">
+        <div class="hero-brand">MUGIWARA</div>
+        <div id="player-pill" class="status-pill is-idle">
+          <span class="status-dot"></span>
+          <span id="player-pill-text">Standby</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right: Ultra-Minimal Deck -->
+    <main class="deck">
+      <header class="deck-header">
+        <nav class="tab-bar" role="tablist" aria-label="Extension sections">
+          <button type="button" class="tab-btn is-active" data-tab="deck" role="tab" aria-selected="true">Deck</button>
+          <button type="button" class="tab-btn" data-tab="vlc" role="tab" aria-selected="false">Keys</button>
+          <button type="button" class="tab-btn" data-tab="tune" role="tab" aria-selected="false">Tune</button>
+        </nav>
+      </header>
+
+      <!-- TAB 1: DECK -->
+      <section id="tab-deck" class="tab-panel is-active" role="tabpanel">
+        <div class="seal-list">
+          <button type="button" class="seal-btn" data-setting="autoPlay" role="switch" aria-checked="true">
+            <span class="seal-title">Auto Play</span>
+            <span class="seal-crest"><span class="crest-core"></span><span class="crest-label">ON</span></span>
+          </button>
+
+          <button type="button" class="seal-btn" data-setting="autoSkipIntro" role="switch" aria-checked="true">
+            <span class="seal-title">Skip Intro</span>
+            <span class="seal-crest"><span class="crest-core"></span><span class="crest-label">ON</span></span>
+          </button>
+
+          <button type="button" class="seal-btn" data-setting="autoNextBeforeOutro" role="switch" aria-checked="true">
+            <span class="seal-title">Auto-Next Outro</span>
+            <span class="seal-crest"><span class="crest-core"></span><span class="crest-label">ON</span></span>
+          </button>
+
+          <button type="button" class="seal-btn" data-setting="vlcShortcutsEnabled" role="switch" aria-checked="true">
+            <span class="seal-title">VLC Keys</span>
+            <span class="seal-crest"><span class="crest-core"></span><span class="crest-label">ON</span></span>
+          </button>
+        </div>
+
+        <div class="minimal-dock">
+          <div class="segment-strip">
+            <span>OP <strong id="seg-intro">--</strong></span>
+            <span class="sep">·</span>
+            <span>ED <strong id="seg-outro">--</strong></span>
+            <span class="sep">·</span>
+            <strong id="seg-speed">1.0×</strong>
+          </div>
+
+          <div class="cmd-strip">
+            <div class="transport-group">
+              <button type="button" id="btn-prev-ep" class="ghost-btn" title="Previous Episode (P)">⏮</button>
+              <button type="button" id="btn-play-pause" class="ghost-btn ghost-accent" title="Play / Pause (Space)">⏯</button>
+              <button type="button" id="btn-next-ep" class="ghost-btn" title="Next Episode (N)">⏭</button>
+              <button type="button" id="btn-skip-intro" class="ghost-btn ghost-text" title="Skip Intro / +85s">Skip</button>
+            </div>
+            <div class="rate-group">
+              <button type="button" class="mini-pill" data-speed="1">1×</button>
+              <button type="button" class="mini-pill" data-speed="1.25">1.25×</button>
+              <button type="button" class="mini-pill" data-speed="1.5">1.5×</button>
+              <button type="button" id="btn-aspect" class="mini-pill" title="Cycle Aspect (A)">Ratio</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: VLC KEYS (Ultra-Minimal Grid) -->
+      <section id="tab-vlc" class="tab-panel" role="tabpanel">
+        <div class="keys-grid">
+          <div class="key-cell"><span>Pause</span><kbd>Space</kbd></div>
+          <div class="key-cell"><span>Full</span><kbd>F</kbd></div>
+          <div class="key-cell"><span>Seek 10s</span><kbd>← →</kbd></div>
+          <div class="key-cell"><span>Fine 3s</span><kbd>⇧ ←→</kbd></div>
+          <div class="key-cell"><span>Jump 1m</span><kbd>^ ←→</kbd></div>
+          <div class="key-cell"><span>Jump 5m</span><kbd>⌥ ←→</kbd></div>
+          <div class="key-cell"><span>Vol ±5%</span><kbd>↑ ↓</kbd></div>
+          <div class="key-cell"><span>Mute</span><kbd>M</kbd></div>
+          <div class="key-cell"><span>Speed</span><kbd>[ ]</kbd></div>
+          <div class="key-cell"><span>Reset 1×</span><kbd>⌫</kbd></div>
+          <div class="key-cell"><span>Frame</span><kbd>E</kbd></div>
+          <div class="key-cell"><span>Ratio</span><kbd>A</kbd></div>
+          <div class="key-cell"><span>Crop</span><kbd>C</kbd></div>
+          <div class="key-cell"><span>Loop</span><kbd>L</kbd></div>
+          <div class="key-cell"><span>Subs</span><kbd>V</kbd></div>
+          <div class="key-cell"><span>Snap</span><kbd>⇧ S</kbd></div>
+          <div class="key-cell"><span>Stop</span><kbd>S</kbd></div>
+          <div class="key-cell"><span>Next / Prev</span><kbd>N · P</kbd></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: TUNE -->
+      <section id="tab-tune" class="tab-panel" role="tabpanel">
+        <div class="tune-group">
+          <label class="tune-label" for="input-color">Segment Color</label>
+          <div class="tune-row">
+            <span id="color-swatch" class="color-swatch"></span>
+            <input id="input-color" class="tune-input" type="text" value="#FDD253" maxlength="7" />
+          </div>
+        </div>
+
+        <div class="tune-group">
+          <label class="tune-label">Outro Lead</label>
+          <div class="lead-pills" role="group" aria-label="Outro trigger lead time">
+            <button type="button" class="lead-pill" data-lead="0">0s</button>
+            <button type="button" class="lead-pill is-selected" data-lead="0.5">0.5s</button>
+            <button type="button" class="lead-pill" data-lead="1.5">1.5s</button>
+            <button type="button" class="lead-pill" data-lead="3">3s</button>
+          </div>
+        </div>
+
+        <div class="tune-group">
+          <label class="tune-label" for="input-next-sel">Next Selector</label>
+          <input id="input-next-sel" class="tune-input" type="text" placeholder="Optional CSS e.g. .ctrl.forward.next" />
+        </div>
+
+        <button type="button" id="btn-save-tune" class="save-link">Save</button>
+        <div id="tune-status" class="tune-status"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../src/shared/settings.js"></script>
+  <script src="parallax.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

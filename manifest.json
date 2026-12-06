@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "Mugiwara Skip — Auto-Next & VLC Web Player",
+  "short_name": "Mugiwara Skip",
+  "version": "1.0.0",
+  "description": "Classy Luffy-themed anime extension: auto-skips #FDD253 intro/outro segments, auto-advances before .jw-outro, and brings VLC shortcuts to JW Player.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_title": "Mugiwara Skip — Grand Line Deck",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "all_frames": true,
+      "run_at": "document_start",
+      "js": [
+        "src/shared/settings.js",
+        "src/content/segment-detector.js",
+        "src/content/vlc-controller.js",
+        "src/content/episode-navigator.js",
+        "src/content/main.js"
+      ]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/bg-removed.png",
+        "assets/tmp6ehrbdxa.png",
+        "assets/luffy.jpg",
+        "assets/depthmap.webp",
+        "icons/icon48.png"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

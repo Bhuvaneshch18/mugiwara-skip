@@ -1,0 +1,436 @@
+:root {
+  --bg: #0a0b0f;
+  --surface: #11131a;
+  --gold: #fdd253;
+  --crimson: #d62839;
+  --ink: #f4efe6;
+  --muted: rgba(244, 239, 230, 0.48);
+  --line: rgba(255, 255, 255, 0.06);
+  --line-gold: rgba(253, 210, 83, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 444px;
+  height: 344px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+}
+
+/* Left: Uncluttered Luffy Parallax Stage */
+.hero-stage {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-right: 1px solid var(--line);
+}
+
+.parallax-canvas,
+.parallax-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.parallax-fallback {
+  z-index: 0;
+}
+
+.parallax-canvas {
+  z-index: 1;
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(10, 11, 15, 0) 68%, rgba(10, 11, 15, 0.92) 100%);
+}
+
+.hero-footer {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 11px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero-brand {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.status-pill.is-live {
+  color: var(--ink);
+}
+
+.status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.status-pill.is-live .status-dot {
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(253, 210, 83, 0.8);
+}
+
+/* Right: Ultra-Minimal Deck */
+.deck {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px 14px;
+  height: 100%;
+  overflow: hidden;
+}
+
+.deck-header {
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tab-bar {
+  display: flex;
+  gap: 20px;
+}
+
+.tab-btn {
+  position: relative;
+  background: none;
+  border: none;
+  padding: 0 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 140ms ease;
+}
+
+.tab-btn:hover {
+  color: var(--ink);
+}
+
+.tab-btn.is-active {
+  color: var(--gold);
+}
+
+.tab-btn.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.tab-panel {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.tab-panel.is-active {
+  display: flex;
+}
+
+/* Ultra-Minimal Toggle Rows */
+.seal-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.seal-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.seal-btn:last-child {
+  border-bottom: none;
+}
+
+.seal-btn:hover .seal-title {
+  color: var(--gold);
+}
+
+.seal-title {
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: color 120ms ease;
+}
+
+.seal-crest {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.crest-core {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  transition: background 140ms ease, box-shadow 140ms ease;
+}
+
+.seal-btn[aria-checked="true"] .crest-core {
+  background: var(--crimson);
+  box-shadow: 0 0 0 2px rgba(253, 210, 83, 0.4);
+}
+
+.crest-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  min-width: 22px;
+  text-align: right;
+}
+
+.seal-btn[aria-checked="true"] .crest-label {
+  color: var(--gold);
+}
+
+/* Minimal Command Dock */
+.minimal-dock {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.segment-strip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.segment-strip strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.segment-strip .sep {
+  opacity: 0.3;
+}
+
+.cmd-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.transport-group,
+.rate-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ghost-btn,
+.mini-pill {
+  background: transparent;
+  border: none;
+  padding: 4px 6px;
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 120ms ease, background 120ms ease;
+}
+
+.ghost-btn:hover,
+.mini-pill:hover {
+  color: var(--gold);
+  background: rgba(253, 210, 83, 0.08);
+}
+
+.ghost-accent {
+  color: var(--ink);
+}
+
+.ghost-text {
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+}
+
+.mini-pill {
+  font-size: 10px;
+  padding: 4px 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-pill.is-active {
+  color: var(--gold);
+}
+
+/* Ultra-Minimal 2-Column Keys Grid */
+.keys-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 16px;
+  align-content: start;
+}
+
+.key-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 0;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.key-cell kbd {
+  color: var(--gold);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}
+
+/* Tune Tab */
+.tune-group {
+  margin-bottom: 13px;
+}
+
+.tune-label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.tune-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.color-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: #fdd253;
+  flex-shrink: 0;
+}
+
+.tune-input {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 11px;
+  outline: none;
+}
+
+.tune-input:focus {
+  border-color: var(--line-gold);
+}
+
+.lead-pills {
+  display: flex;
+  gap: 8px;
+}
+
+.lead-pill {
+  flex: 1;
+  padding: 5px 0;
+  border-radius: 5px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lead-pill.is-selected {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.save-link {
+  margin-top: auto;
+  width: 100%;
+  padding: 7px;
+  border-radius: 5px;
+  background: rgba(214, 40, 57, 0.16);
+  border: 1px solid rgba(214, 40, 57, 0.4);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.save-link:hover {
+  background: rgba(214, 40, 57, 0.28);
+  border-color: var(--gold);
+}
+
+.tune-status {
+  margin-top: 6px;
+  min-height: 14px;
+  font-size: 10px;
+  color: var(--gold);
+  text-align: center;
+}
